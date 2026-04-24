@@ -1,0 +1,11 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Logs / runtime
+*.log
+
+# Local-only experimental outputs (this skill writes products to ~/papers/, not here)
+/tmp/

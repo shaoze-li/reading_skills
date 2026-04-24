@@ -1,0 +1,681 @@
+:root {
+  --bg: #fafafa;
+  --bg-card: #ffffff;
+  --bg-card-alt: #f5f5f7;
+  --bg-tag: #eef0f4;
+  --border: #e2e2e6;
+  --border-strong: #c8c8cc;
+  --text: #1a1a1a;
+  --text-muted: #6b6b70;
+  --accent: #2563eb;
+  --accent-soft: #dbeafe;
+  --hl-yellow: #fff3a0;
+  --hl-red: #ffb3b3;
+  --important-bar: #ef4444;
+  --danger: #dc2626;
+  --shadow-soft: 0 1px 2px rgba(0,0,0,0.03), 0 4px 12px rgba(0,0,0,0.04);
+  --shadow-hover: 0 2px 4px rgba(0,0,0,0.05), 0 8px 24px rgba(0,0,0,0.07);
+
+  /* Part 1 五节配色（按颜色心理学：警示 / 蓝智 / 警橙 / 安绿 / 创紫） */
+  --p1-c1: #e76f51;
+  --p1-c2: #2563eb;
+  --p1-c3: #f4a261;
+  --p1-c4: #2a9d8f;
+  --p1-c5: #9b5de5;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.75;
+  font-size: 15px;
+}
+
+/* ===== Reading progress bar (top) ===== */
+.reading-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent) 0%, #6366f1 100%);
+  z-index: 100;
+  transition: width 0.1s ease-out;
+}
+
+/* ===== Toolbar ===== */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+.paper-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Part Tabs ===== */
+.part-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-card-alt);
+  border-radius: 10px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--text-muted);
+  font-family: inherit;
+  transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.tab-btn:hover {
+  color: var(--accent);
+}
+
+.tab-btn.tab-active {
+  background: var(--bg-card);
+  color: var(--accent);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+}
+
+/* ===== Toolbar action buttons ===== */
+.toolbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tb-btn {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.tb-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tb-btn.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+.tb-btn.danger:hover {
+  background: #fee2e2;
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+/* ===== Part visibility (tab switching) ===== */
+body[data-active-part="part1"] #part2 { display: none; }
+body[data-active-part="part2"] #part1 { display: none; }
+
+/* ===== Main layout ===== */
+main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 28px 24px 64px;
+}
+
+.part-title {
+  font-size: 1.4rem;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 10px;
+  margin-top: 0;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+/* ===== Part 1 ===== */
+.part-one {
+  max-width: 920px;
+  margin: 0 auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 36px 44px 44px;
+  box-shadow: var(--shadow-soft);
+}
+
+.part-one h2 {
+  font-size: 1.3rem;
+  margin-top: 32px;
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 4px solid var(--accent);
+  font-weight: 600;
+}
+
+.part-one h2:first-of-type { margin-top: 0; }
+
+/* Part 1 五节配色 */
+.part-one h2.p1-section-1 { border-left-color: var(--p1-c1); color: var(--p1-c1); }
+.part-one h2.p1-section-2 { border-left-color: var(--p1-c2); color: var(--p1-c2); }
+.part-one h2.p1-section-3 { border-left-color: var(--p1-c3); color: var(--p1-c3); }
+.part-one h2.p1-section-4 { border-left-color: var(--p1-c4); color: var(--p1-c4); }
+.part-one h2.p1-section-5 { border-left-color: var(--p1-c5); color: var(--p1-c5); }
+
+.part-one p {
+  margin: 0.85em 0;
+}
+
+.part-one ul, .part-one ol {
+  padding-left: 24px;
+}
+
+.part-one li {
+  margin: 0.4em 0;
+}
+
+/* ===== Part 2 layout (TOC + content) ===== */
+.part2-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+@media (max-width: 1100px) {
+  .part2-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== TOC sidebar ===== */
+.toc {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-soft);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1100px) {
+  .toc {
+    position: relative;
+    top: 0;
+    max-height: 360px;
+  }
+}
+
+.toc-title {
+  margin: 0 0 10px 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 6px;
+}
+
+.toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* v4 精简 TOC：只显示章节一级，+ 📌 标记段 */
+.toc-section {
+  list-style: none;
+  margin: 0;
+}
+
+.toc-section-link {
+  display: block;
+  padding: 5px 8px;
+  margin: 2px 0;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 5px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-left: 2px solid transparent;
+  line-height: 1.3;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.toc-section-link:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.toc-section.toc-current .toc-section-link {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+/* 📌 标记段（章节下缩进显示） */
+.toc-item {
+  list-style: none;
+  margin: 0;
+  padding-left: 14px;
+}
+
+.toc-item a {
+  display: block;
+  padding: 3px 8px;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  border-left: 2px solid transparent;
+  transition: background 0.1s, color 0.1s, border-color 0.1s;
+}
+
+.toc-item a::before {
+  content: "📌 ";
+}
+
+.toc-item a:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-left-color: var(--accent);
+}
+
+.toc-item.toc-current a {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+/* ===== Part 2 segments ===== */
+.segment {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 32px 20px;
+  margin-bottom: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  position: relative;
+  box-shadow: var(--shadow-soft);
+  transition: box-shadow 0.2s, transform 0.2s;
+  scroll-margin-top: 80px;
+}
+
+.segment:hover {
+  box-shadow: var(--shadow-hover);
+}
+
+@media (max-width: 900px) {
+  .segment { grid-template-columns: 1fr; }
+}
+
+.segment.important {
+  border-left: 4px solid var(--important-bar);
+}
+
+@keyframes seg-flash {
+  0% { background: var(--accent-soft); }
+  100% { background: var(--bg-card); }
+}
+
+.segment.flash-target {
+  animation: seg-flash 1.2s ease-out;
+}
+
+.seg-header {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.seg-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Pill-style seg metadata */
+.seg-id {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.72rem;
+  background: var(--accent);
+  color: white;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.seg-section {
+  font-weight: 500;
+  background: var(--bg-tag);
+  color: var(--text);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+.seg-kind {
+  font-style: normal;
+  background: var(--bg-card-alt);
+  color: var(--text-muted);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.seg-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.seg-checkbox {
+  display: none;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+body.select-mode .seg-checkbox {
+  display: inline-block;
+}
+
+.seg-important-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  opacity: 0.3;
+  transition: opacity 0.15s, transform 0.15s;
+  padding: 2px 4px;
+}
+
+.seg-important-toggle:hover { opacity: 0.7; transform: scale(1.1); }
+.segment.important .seg-important-toggle { opacity: 1; }
+
+/* ===== Left: original ===== */
+.seg-original {
+  font-family: "Charter", "Cambria", Georgia, serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.seg-original.kind-theorem,
+.seg-original.kind-algorithm,
+.seg-original.kind-equation-block {
+  background: linear-gradient(180deg, #fafbfc 0%, var(--bg-card-alt) 100%);
+  padding: 16px 20px;
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+
+.seg-original.kind-proof {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  background: #fafafa;
+  padding: 16px 20px;
+  border-radius: 8px;
+  border-left: 3px solid var(--text-muted);
+}
+
+/* Highlights */
+.hl-yellow { background: var(--hl-yellow); padding: 1px 0; border-radius: 2px; }
+.hl-red    { background: var(--hl-red);    padding: 1px 0; border-radius: 2px; }
+
+/* ===== KaTeX long formula overflow handling (v4) ===== */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 6px 2px;
+  margin: 0.8em 0;
+}
+
+.katex-display::-webkit-scrollbar {
+  height: 6px;
+}
+
+.katex-display::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
+
+.katex-display > .katex {
+  white-space: nowrap;
+}
+
+/* Inline formulas shouldn't break page width even if long */
+.katex {
+  max-width: 100%;
+}
+
+/* In seg-original (theorem/proof blocks), give display math a slight background
+   so the scrollable area is visually distinct */
+.seg-original .katex-display {
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 4px;
+  padding: 8px 10px;
+}
+
+/* ===== Right: cards ===== */
+.seg-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seg-cards details {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 0.93rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.seg-cards details[open] {
+  background: #fff;
+  border-color: var(--border-strong);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+.seg-cards summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.86rem;
+  color: var(--accent);
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+
+.seg-cards summary::-webkit-details-marker { display: none; }
+
+.seg-cards summary::before {
+  content: "▶";
+  font-size: 0.7rem;
+  transition: transform 0.15s;
+  color: var(--text-muted);
+}
+
+.seg-cards details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.card-body {
+  margin-top: 10px;
+  line-height: 1.75;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+/* Card type icons */
+.card-analysis    > summary::after { content: "💡 段落分析"; flex: 1; }
+.card-translation > summary::after { content: "🌐 中文翻译"; flex: 1; }
+.card-example     > summary::after { content: "📐 难点 / 小例子"; flex: 1; }
+.card-theorem     > summary::after { content: "📖 定理分析"; flex: 1; }
+.card-formula     > summary::after { content: "🧮 公式拆解"; flex: 1; }
+
+/* Hide the original summary text content (we replaced with ::after) */
+.seg-cards summary { font-size: 0; }
+.seg-cards summary::before { font-size: 0.7rem; }
+.seg-cards summary::after { font-size: 0.86rem; }
+
+/* ===== Reflection ===== */
+.seg-reflection {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+}
+
+.seg-reflection-toggle {
+  background: none;
+  border: 1px dashed var(--border-strong);
+  border-radius: 7px;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-family: inherit;
+  transition: all 0.15s;
+}
+
+.seg-reflection-toggle:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.seg-reflection.has-content .seg-reflection-toggle {
+  background: #fef3c7;
+  border: 1px solid #fbbf24;
+  color: #78350f;
+}
+
+.seg-reflection textarea {
+  display: none;
+  width: 100%;
+  min-height: 90px;
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  resize: vertical;
+  background: #fffbeb;
+}
+
+.seg-reflection.expanded textarea {
+  display: block;
+}
+
+.seg-reflection textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ===== Highlight floating menu ===== */
+.hl-menu {
+  position: absolute;
+  background: #1a1a1a;
+  color: white;
+  border-radius: 7px;
+  padding: 4px;
+  display: flex;
+  gap: 2px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  z-index: 200;
+  font-size: 0.85rem;
+}
+
+.hl-menu button {
+  background: none;
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  cursor: pointer;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.hl-menu button:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+/* ===== Print ===== */
+@media print {
+  .toolbar,
+  .reading-progress,
+  .toc,
+  .seg-actions,
+  .seg-reflection-toggle,
+  .hl-menu { display: none !important; }
+  body[data-active-part] #part1,
+  body[data-active-part] #part2 { display: block !important; }
+  .part2-layout { grid-template-columns: 1fr !important; }
+  .seg-cards details:not([open]) > *:not(summary) { display: block !important; }
+  .seg-cards details:not([open]) { background: white !important; }
+  body { background: white; }
+  .segment { break-inside: avoid; page-break-inside: avoid; box-shadow: none; }
+}

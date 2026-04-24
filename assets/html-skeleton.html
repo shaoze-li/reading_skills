@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deep Reading</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-slug="" data-active-part="part1">
+
+<div class="reading-progress" id="reading-progress"></div>
+
+<header class="toolbar">
+  <h1 class="paper-title"></h1>
+  <nav class="part-tabs">
+    <button id="tab-part1" class="tab-btn tab-active" data-part="part1">📖 整体通读</button>
+    <button id="tab-part2" class="tab-btn" data-part="part2">🔍 段落精读</button>
+  </nav>
+  <div class="toolbar-actions">
+    <button id="btn-select-mode" class="tb-btn" title="切换选择模式">☐ 选择</button>
+    <button id="btn-export" class="tb-btn" title="导出选中段落为 Markdown">⬇ 导出选中</button>
+    <button id="btn-clear-reflections" class="tb-btn danger" title="清空所有感悟">🗑 清空感悟</button>
+    <button id="btn-clear-highlights" class="tb-btn danger" title="清除所有高亮">🖍 清除高亮</button>
+  </div>
+</header>
+
+<main>
+
+<section id="part1" class="part-one">
+  <h1 class="part-title">Part 1 · 整体通读</h1>
+  <!-- Claude/Codex 在这里追加 5 个 <h2 class="p1-section p1-section-N">...</h2><p>...</p> -->
+</section>
+
+<section id="part2" class="part-two">
+  <h1 class="part-title">Part 2 · 段落精读</h1>
+  <div class="part2-layout">
+    <aside class="toc">
+      <h3 class="toc-title">目录</h3>
+      <ul id="toc-list">
+        <!-- interactive.js 自动生成 -->
+      </ul>
+    </aside>
+    <div id="segments-root">
+      <!-- Claude/Codex 在这里追加每个 <section class="segment" data-seg-id="s-NNN">...</section> -->
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="interactive.js"></script>
+
+</body>
+</html>
